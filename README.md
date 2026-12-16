@@ -19,6 +19,9 @@ Regra que não muda: **comissão só para o indicador direto, permanente, sem mu
 supabase/
   01_schema.sql          banco completo (rodar primeiro)
   02_site_publico.sql    libera ao site os prêmios, histórias autorizadas e formulário
+  03_ajustes_painel.sql  rastreio e observação nos resgates de prêmios
+  04_rewards_premios_conquistas.sql  tipos de prêmio (placa, troféu, viagem...), conquistas automáticas e fechamento de campanha
+  05_academy_cursos.sql  HAYYE Academy: cursos por nível, aprovação por ser aluno, venda de cursos
 prompts/
   01_app_fase1_base.md                     app: login, loja, carrinho, pedidos, perfil
   02_app_fase2_indicacoes_rewards.md       app: indicações e Rewards
@@ -26,6 +29,8 @@ prompts/
   04_app_fase4_assistente_care.md
   05_painel_admin.md
   06_site_publico.md
+  07_ajustes_rewards_premios.md            painel, app e site usando os prêmios e conquistas novos
+  08_academy_cursos.md                     telas da Academy no app, no painel e no site
 docs/
   ESSENTIA_especificacao_v1.2.pdf   especificação original
   mockup_app.jpg                    referência visual
@@ -33,7 +38,7 @@ docs/
 
 ## Ordem de execução
 
-1. **Supabase:** criar o projeto, abrir o SQL Editor e rodar `supabase/01_schema.sql` inteiro e depois `supabase/02_site_publico.sql`. Em Authentication, ligar login por e-mail. Copiar `Project URL` e `anon key`.
+1. **Supabase:** criar o projeto, abrir o SQL Editor e rodar, na ordem, `supabase/01_schema.sql`, `02_site_publico.sql`, `03_ajustes_painel.sql`, `04_rewards_premios_conquistas.sql` e `05_academy_cursos.sql`. Em Authentication, ligar login por e-mail. Copiar `Project URL` e `anon key`.
 2. **App PWA, Fase 1:** app novo no AI Studio, colar `prompts/01_app_fase1_base.md` inteiro. Em Secrets, colocar `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
 3. **Primeiro admin:** criar sua conta pelo app e rodar no SQL Editor:
    `update profiles set is_admin = true where email = 'seu@email.com';`
