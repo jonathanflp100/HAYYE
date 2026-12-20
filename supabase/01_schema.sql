@@ -1250,72 +1250,111 @@ begin
 end $$;
 
 -- Leitura pública do catálogo e conteúdos
+drop policy if exists categories_read on public.categories;
 create policy categories_read on public.categories for select using (true);
+drop policy if exists products_read on public.products;
 create policy products_read on public.products for select using (active);
+drop policy if exists product_prices_read on public.product_prices;
 create policy product_prices_read on public.product_prices for select to authenticated
   using (public.is_approved_professional(auth.uid()));
+drop policy if exists contents_read on public.contents;
 create policy contents_read on public.contents for select using (published);
+drop policy if exists tiers_read on public.reward_tiers;
 create policy tiers_read on public.reward_tiers for select to authenticated using (true);
+drop policy if exists campaigns_read on public.reward_campaigns;
 create policy campaigns_read on public.reward_campaigns for select to authenticated using (true);
+drop policy if exists achievements_read on public.achievements;
 create policy achievements_read on public.achievements for select to authenticated using (true);
+drop policy if exists rewards_read on public.rewards;
 create policy rewards_read on public.rewards for select to authenticated using (active);
+drop policy if exists questionnaires_read on public.questionnaires;
 create policy questionnaires_read on public.questionnaires for select to authenticated using (active);
+drop policy if exists care_pros_read on public.care_professionals;
 create policy care_pros_read on public.care_professionals for select to authenticated using (active);
+drop policy if exists care_slots_read on public.care_slots;
 create policy care_slots_read on public.care_slots for select to authenticated using (not is_booked and starts_at > now());
 
 -- Dono do registro
+drop policy if exists profiles_own_read on public.profiles;
 create policy profiles_own_read   on public.profiles for select to authenticated using (id = auth.uid());
+drop policy if exists profiles_own_update on public.profiles;
 create policy profiles_own_update on public.profiles for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
 
+drop policy if exists apps_own_read on public.professional_applications;
 create policy apps_own_read on public.professional_applications for select to authenticated using (user_id = auth.uid());
 
+drop policy if exists addresses_own on public.addresses;
 create policy addresses_own on public.addresses for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 
+drop policy if exists orders_own_read on public.orders;
 create policy orders_own_read on public.orders for select to authenticated using (user_id = auth.uid());
+drop policy if exists order_items_own_read on public.order_items;
 create policy order_items_own_read on public.order_items for select to authenticated
   using (exists (select 1 from public.orders o where o.id = order_id and o.user_id = auth.uid()));
+drop policy if exists order_hist_own_read on public.order_status_history;
 create policy order_hist_own_read on public.order_status_history for select to authenticated
   using (exists (select 1 from public.orders o where o.id = order_id and o.user_id = auth.uid()));
 
+drop policy if exists commissions_own_read on public.commissions;
 create policy commissions_own_read on public.commissions for select to authenticated using (beneficiary_id = auth.uid());
+drop policy if exists payouts_own_read on public.commission_payouts;
 create policy payouts_own_read on public.commission_payouts for select to authenticated using (user_id = auth.uid());
 
+drop policy if exists user_ach_own_read on public.user_achievements;
 create policy user_ach_own_read on public.user_achievements for select to authenticated using (user_id = auth.uid());
+drop policy if exists redemptions_own_read on public.reward_redemptions;
 create policy redemptions_own_read on public.reward_redemptions for select to authenticated using (user_id = auth.uid());
 
+drop policy if exists consent_own_read on public.consent_records;
 create policy consent_own_read   on public.consent_records for select to authenticated using (user_id = auth.uid());
+drop policy if exists consent_own_insert on public.consent_records;
 create policy consent_own_insert on public.consent_records for insert to authenticated with check (user_id = auth.uid());
 
+drop policy if exists qresp_own_read on public.questionnaire_responses;
 create policy qresp_own_read   on public.questionnaire_responses for select to authenticated using (user_id = auth.uid());
+drop policy if exists qresp_own_insert on public.questionnaire_responses;
 create policy qresp_own_insert on public.questionnaire_responses for insert to authenticated
   with check (user_id = auth.uid() and public.has_health_consent(auth.uid()));
 
+drop policy if exists health_own on public.health_profiles;
 create policy health_own on public.health_profiles for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid() and public.has_health_consent(auth.uid()));
 
+drop policy if exists plans_own_read on public.care_plans;
 create policy plans_own_read on public.care_plans for select to authenticated using (user_id = auth.uid());
+drop policy if exists plan_items_own_read on public.care_plan_items;
 create policy plan_items_own_read on public.care_plan_items for select to authenticated
   using (exists (select 1 from public.care_plans p where p.id = plan_id and p.user_id = auth.uid()));
+drop policy if exists habits_own on public.habit_logs;
 create policy habits_own on public.habit_logs for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());
+drop policy if exists reminders_own on public.reminders;
 create policy reminders_own on public.reminders for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 
+drop policy if exists testimonials_own_read on public.testimonials;
 create policy testimonials_own_read on public.testimonials for select to authenticated using (user_id = auth.uid());
+drop policy if exists testimonials_own_insert on public.testimonials;
 create policy testimonials_own_insert on public.testimonials for insert to authenticated
   with check (user_id = auth.uid() and status = 'pendente' and not is_featured);
+drop policy if exists reports_insert on public.testimonial_reports;
 create policy reports_insert on public.testimonial_reports for insert to authenticated with check (reporter_id = auth.uid());
 
+drop policy if exists convo_own on public.conversations;
 create policy convo_own on public.conversations for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());
+drop policy if exists msgs_own on public.messages;
 create policy msgs_own on public.messages for all to authenticated
   using (exists (select 1 from public.conversations c where c.id = conversation_id and c.user_id = auth.uid()))
   with check (exists (select 1 from public.conversations c where c.id = conversation_id and c.user_id = auth.uid()));
 
+drop policy if exists appts_own_read on public.appointments;
 create policy appts_own_read on public.appointments for select to authenticated using (user_id = auth.uid());
 
+drop policy if exists notif_own_read on public.notifications;
 create policy notif_own_read   on public.notifications for select to authenticated using (user_id = auth.uid());
+drop policy if exists notif_own_update on public.notifications;
 create policy notif_own_update on public.notifications for update to authenticated using (user_id = auth.uid());
 
 -- Pedido de retirada de história pelo próprio autor

@@ -60,7 +60,8 @@ drop function if exists public.redeem_reward(uuid);
 alter table public.achievements add column if not exists criteria_type text;
 alter table public.achievements drop constraint if exists achievements_criteria_check;
 alter table public.achievements add constraint achievements_criteria_check check (criteria_type is null or criteria_type in (
-  'primeira_compra','compras_valor','indicados_compradores','recompras','nivel_alcancado','manual'));
+  'primeira_compra','compras_valor','indicados_compradores','recompras','nivel_alcancado','profissionais_indicados',
+  'cursos_concluidos','manual'));
 alter table public.achievements add column if not exists threshold numeric;               -- ex.: 10 indicados, R$ 5000
 alter table public.achievements add column if not exists tier_id uuid references public.reward_tiers(id);
 alter table public.achievements add column if not exists active boolean not null default true;
