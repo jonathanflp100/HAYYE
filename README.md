@@ -23,7 +23,8 @@ supabase/
   04_rewards_premios_conquistas.sql  tipos de prêmio (placa, troféu, viagem...), conquistas automáticas e fechamento de campanha
   05_academy_cursos.sql  HAYYE Academy: cursos por nível, aprovação por ser aluno, venda de cursos
   06_ajustes_apps.sql    compatibilidade com os nomes de campo usados pelo painel do AI Studio
-  00_banco_completo.sql  os arquivos 01 a 06 juntos, para rodar de uma vez num projeto novo
+  07_ajustes_academy.sql campos que as telas da Academy do painel usam
+  00_banco_completo.sql  os arquivos 01 a 07 juntos, para rodar de uma vez num projeto novo
 prompts/
   01_app_fase1_base.md                     app: login, loja, carrinho, pedidos, perfil
   02_app_fase2_indicacoes_rewards.md       app: indicações e Rewards
